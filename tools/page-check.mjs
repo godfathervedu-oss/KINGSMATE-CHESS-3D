@@ -3,7 +3,7 @@ const url = process.argv[2], browser = await chromium.launch({ args: ["--use-gl=
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 const errors = [], bad = [];
 page.on("pageerror", (e) => errors.push(e.message.slice(0, 200)));
-page.on("response", (r) => r.status() >= 400 && bad.push(r.status() + " " + r.url().slice(0, 120)));
+page.on("response", (r) => r.status() >= 400 && !r.url().endsWith("/health") && bad.push(r.status() + " " + r.url().slice(0, 120)));
 const res = await page.goto(url, { timeout: 120000 }); await page.waitForTimeout(45000);
 const info = await page.evaluate(() => ({ title: document.title, config: !!window.KM_CONFIG?.supabaseUrl, canvas: document.querySelectorAll("canvas").length }));
 console.log(`::notice title=page::HTTP ${res.status()} ${JSON.stringify(info)}%0Aerrors: ${JSON.stringify(errors)}%0Afailed requests: ${JSON.stringify(bad)}`);

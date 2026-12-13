@@ -47,3 +47,8 @@ Do the checklist in SETUP.md §6; run the two-device and disconnect tests on rea
 - Imported LAN friends are not migrated to online friends (LAN identities are unverified local ids); the local name is used as the first-choice online username and the local id is stored as `legacy_local_id`.
 - No in-game chat. Moderation is manual (SQL).
 - The original `kingsmate-hub.js` (LAN relay) is not part of the file you gave me and is untouched/unbundled.
+
+## Deployment status — 14 Dec 2026
+- Verified live: 7 migrations, 32 tables with RLS, pg_cron `km-sweep`, both Edge Functions, private-only Realtime, auth URLs, two-guest Quick Match smoke test, live page load without JS errors.
+- Not verified: two physical devices, touch/graphics/audio, e-mail linking and recovery, ranked on the live backend.
+- Missing: Quick Match has no "play computer / keep searching / cancel" prompt when no opponent is found.
