@@ -10,4 +10,5 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.55.0 && npx playwright install --with-deps chromium
-      - run: node tools/page-check.mjs "https://godfathervedu-oss.github.io/KINGSMATE-CHESS-3D/"
+      - run: |
+          node tools/page-check.mjs "https://godfathervedu-oss.github.io/KINGSMATE-CHESS-3D/" 2>&1 | tee p.log; rc=${PIPESTATUS[0]}; grep -q "::notice" p.log || echo "::error::$(tail -n 8 p.log | tr '\n' ' ')"; exit $rc
