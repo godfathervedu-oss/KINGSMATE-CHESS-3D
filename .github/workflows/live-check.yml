@@ -9,6 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm i --no-save playwright@1.55.0 && npx playwright install --with-deps chromium
+      - run: |
+          { npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium; } > i.log 2>&1 || { echo "::error::$(grep -iE "err|fail" i.log | head -8 | tr '\n' ' ')"; exit 1; }
       - run: |
           node tools/page-check.mjs "https://godfathervedu-oss.github.io/KINGSMATE-CHESS-3D/" 2>&1 | tee p.log; rc=${PIPESTATUS[0]}; grep -q "::notice" p.log || echo "::error::$(tail -n 8 p.log | tr '\n' ' ')"; exit $rc
