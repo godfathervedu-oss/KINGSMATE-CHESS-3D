@@ -20,13 +20,19 @@ jobs:
       - name: Link project
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
       - name: Migrations (only those not applied yet, in file-name order)
-        run: supabase db push
+        run: |
+          set -o pipefail
+          supabase db push --yes 2>&1 | tee step.log || { echo "::error::$(grep -v "^\s*$" step.log | tail -n 14 | sed "s/%/%25/g" | awk '{printf "%s%%0A",$0}')"; exit 1; }
       - name: Edge Functions
         run: |
           supabase functions deploy submit-move --project-ref "$SUPABASE_PROJECT_ID"
           supabase functions deploy delete-account --project-ref "$SUPABASE_PROJECT_ID"
           supabase secrets set --project-ref "$SUPABASE_PROJECT_ID" ALLOWED_ORIGINS="https://${{ github.repository_owner }}.github.io,http://localhost:8080"
       - name: Project settings (auth redirect URLs, private Realtime, pg_cron job) + database verification
-        run: node tools/supabase-configure.mjs "$SITE_URL" --apply
+        run: |
+          set -o pipefail
+          node tools/supabase-configure.mjs "$SITE_URL" --apply 2>&1 | tee step.log || { echo "::error::$(grep -v "^\s*$" step.log | tail -n 14 | sed "s/%/%25/g" | awk '{printf "%s%%0A",$0}')"; exit 1; }
       - name: Live smoke test (two guest sessions, Quick Match pairing, moves, Realtime privacy)
-        run: node tools/smoke-online.mjs
+        run: |
+          set -o pipefail
+          node tools/smoke-online.mjs 2>&1 | tee step.log || { echo "::error::$(grep -v "^\s*$" step.log | tail -n 14 | sed "s/%/%25/g" | awk '{printf "%s%%0A",$0}')"; exit 1; }
