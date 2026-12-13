@@ -1,0 +1,32 @@
+# Applies new database migrations, deploys the Edge Functions, applies the documented project settings and runs a live smoke test.
+# Needs repository secrets SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_ID, SUPABASE_DB_PASSWORD. Manual only: type DEPLOY to run.
+name: Deploy Supabase backend
+on: { workflow_dispatch: { inputs: { confirm: { description: 'Type DEPLOY to continue', required: true } } } }
+jobs:
+  deploy:
+    if: ${{ github.event.inputs.confirm == 'DEPLOY' }}
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+      SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Link project
+        run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
+      - name: Migrations (only those not applied yet, in file-name order)
+        run: supabase db push
+      - name: Edge Functions
+        run: |
+          supabase functions deploy submit-move --project-ref "$SUPABASE_PROJECT_ID"
+          supabase functions deploy delete-account --project-ref "$SUPABASE_PROJECT_ID"
+          supabase secrets set --project-ref "$SUPABASE_PROJECT_ID" ALLOWED_ORIGINS="https://${{ github.repository_owner }}.github.io,http://localhost:8080"
+      - name: Project settings (auth redirect URLs, private Realtime, pg_cron job) + database verification
+        run: node tools/supabase-configure.mjs "$SITE_URL" --apply
+      - name: Live smoke test (two guest sessions, Quick Match pairing, moves, Realtime privacy)
+        run: node tools/smoke-online.mjs

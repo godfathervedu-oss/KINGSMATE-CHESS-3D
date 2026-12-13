@@ -1,0 +1,15 @@
+# Read-only health check of the hosted backend (no changes): configuration report + live smoke test. Safe to run any time.
+name: Check Supabase backend
+on: { workflow_dispatch: {} }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/supabase-configure.mjs "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+      - run: node tools/smoke-online.mjs
