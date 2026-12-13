@@ -29,11 +29,15 @@ jobs:
           { for f in submit-move delete-account; do supabase functions deploy "$f" --use-api --yes --project-ref "$SUPABASE_PROJECT_ID" || exit 1; done
             supabase secrets set --yes --project-ref "$SUPABASE_PROJECT_ID" ALLOWED_ORIGINS="https://${{ github.repository_owner }}.github.io,http://localhost:8080"
           } 2>&1 | tee step.log || { echo "::error::$(tail -n 8 step.log | tr '\n' ' ')"; exit 1; }
-      - name: Project settings (auth redirect URLs, private Realtime, pg_cron job) + database verification
+      - name: "Project settings + database verification"
         run: |
-          set -o pipefail
-          node tools/supabase-configure.mjs "$SITE_URL" --apply 2>&1 | tee step.log || { echo "::error::$(grep -v "^\s*$" step.log | tail -n 14 | sed "s/%/%25/g" | awk '{printf "%s%%0A",$0}')"; exit 1; }
-      - name: Live smoke test (two guest sessions, Quick Match pairing, moves, Realtime privacy)
+          set +e -o pipefail
+          node tools/supabase-configure.mjs "$SITE_URL" --apply 2>&1 | tee configure.log; rc=$?
+          echo "::notice title=configure::$(grep -E '✓|✗|•|db:|privileges|passed|FAILED' configure.log | awk '{printf "%s%%0A",$0}')"
+          exit $rc
+      - name: "Live smoke test"
         run: |
-          set -o pipefail
-          node tools/smoke-online.mjs 2>&1 | tee step.log || { echo "::error::$(grep -v "^\s*$" step.log | tail -n 14 | sed "s/%/%25/g" | awk '{printf "%s%%0A",$0}')"; exit 1; }
+          set +e -o pipefail
+          node tools/smoke-online.mjs 2>&1 | tee smoke.log; rc=$?
+          echo "::notice title=smoke::$(grep -E '✓|✗|•|db:|privileges|passed|FAILED' smoke.log | awk '{printf "%s%%0A",$0}')"
+          exit $rc
