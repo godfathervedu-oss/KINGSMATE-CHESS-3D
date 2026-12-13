@@ -22,7 +22,7 @@ jobs:
       - name: Migrations (only those not applied yet, in file-name order)
         run: |
           set -o pipefail
-          supabase db push --yes 2>&1 | tee step.log || { echo "::error::$(grep -v "^\s*$" step.log | tail -n 14 | sed "s/%/%25/g" | awk '{printf "%s%%0A",$0}')"; exit 1; }
+          supabase db push --linked --yes 2>&1 | tee step.log || { echo "::error::$(grep -v "^\s*$" step.log | tail -n 14 | sed "s/%/%25/g" | awk '{printf "%s%%0A",$0}')"; exit 1; }
       - name: Edge Functions
         run: |
           supabase functions deploy submit-move --project-ref "$SUPABASE_PROJECT_ID"
