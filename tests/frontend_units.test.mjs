@@ -60,7 +60,7 @@ test("build: hashed assets, consistent build id in html/version.json/sw, GitHub-
   execFileSync("node", ["tools/build.mjs"], { cwd: path.resolve(import.meta.dirname, "..") }); const d = path.resolve(import.meta.dirname, "../dist");
   const html = fs.readFileSync(d + "/index.html", "utf8"), v = JSON.parse(fs.readFileSync(d + "/version.json", "utf8")), sw = fs.readFileSync(d + "/sw.js", "utf8");
   assert.match(html, new RegExp('name="km-build" content="' + v.build + '"')); assert.match(sw, new RegExp('const BUILD = "' + v.build + '"'));
-  for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) { if (/^(data:|https?:|#)/.test(m[1])) continue; assert.ok(!m[1].startsWith("/"), "absolute URL " + m[1]); assert.ok(fs.existsSync(path.join(d, m[1])), "missing " + m[1]); }
+  for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) { if (/^(data:|https?:|#)/.test(m[1])) continue; assert.ok(!m[1].startsWith("/"), "absolute URL " + m[1]); assert.ok(fs.existsSync(path.join(d, m[1].split("?")[0])), "missing " + m[1]); }
   assert.ok(v.files.every((f) => /\.[0-9a-f]{8}\.(js|css)$/.test(f.path) || /^(game|pieces|room1|room2|voices|stockfish)\.js\?v=[0-9a-f]{8}$/.test(f.path))); assert.ok(!sw.includes("__BUILD__") && !sw.includes("__PRECACHE__") && !sw.includes("__ASSETS__")); assert.ok(fs.existsSync(d + "/.nojekyll"));
   assert.ok(!v.files.some((f) => /^(voices|room1|room2|pieces|stockfish)\.js/.test(f.path) && sw.split("const PRECACHE")[1].split("\n")[0].includes(f.path)), "big packs are not precached");
   const cfgText = fs.readFileSync(path.join(d, html.match(/config\/config\.[0-9a-f]{8}\.js/)[0]), "utf8"); assert.ok(!/sb_secret_[A-Za-z0-9]{8,}|eyJ[A-Za-z0-9_-]{30,}/.test(cfgText), "no key material in public config");
