@@ -37,5 +37,6 @@ const stale = await mv(b, 0, "e7", "e5"); ok(!stale.body.ok, "stale ply is rejec
 const m2 = await mv(b, 1, "e7", "e5"); ok(m2.status === 200 && m2.body.ok, "black's legal reply e7-e5 accepted", JSON.stringify(m2.body).slice(0, 200));
 const rs = await rpc(w, "resign_match", { p_match: mid }); ok(rs.status === 200, "resign finishes the match (2 half-moves → cancelled, no rating/stats)", JSON.stringify(rs.body).slice(0, 200));
 const st = await rpc(b, "get_match", { p_match: mid }); console.log("  final match state:", JSON.stringify(st.body).slice(0, 220));
+for (const f of ["svc_sweep", "finalize_match"]) { const r = await rpc(A, f, f === "svc_sweep" ? {} : { p_match: mid, p_result: "1-0", p_reason: "x" }); ok(r.status >= 400, `player cannot call server-only ${f} (HTTP ${r.status})`); }
 for (const u of [A, B]) { const d = await fn(u, "delete-account", { confirm: "DELETE" }); ok(d.status === 200, "delete-account removes the test guest", JSON.stringify(d.body).slice(0, 200)); }
 console.log(failed ? `\n${failed} smoke check(s) FAILED` : "\nsmoke test passed"); process.exit(failed ? 1 : 0);

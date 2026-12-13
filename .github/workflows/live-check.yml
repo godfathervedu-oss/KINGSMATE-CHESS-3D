@@ -1,0 +1,13 @@
+name: Check live site
+on:
+  workflow_dispatch: {}
+  workflow_run: { workflows: ["Deploy to GitHub Pages"], types: [completed] }
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.55.0 && npx playwright install --with-deps chromium
+      - run: node tools/page-check.mjs "https://godfathervedu-oss.github.io/KINGSMATE-CHESS-3D/"
