@@ -1,0 +1,23 @@
+# Supabase CLI project configuration (local development + deploy). Secrets/keys are NEVER stored in this file.
+project_id = "kings-mate"
+
+[api]
+enabled = true
+schemas = ["public", "graphql_public"]      # km_private is deliberately NOT exposed through the API
+
+[auth]
+enable_signup = true
+enable_anonymous_sign_ins = true            # guests: play instantly, link an email/Google account later
+enable_manual_linking = true                # required for linkIdentity() (Google) on anonymous users
+minimum_password_length = 8
+[auth.email]
+enable_signup = true
+enable_confirmations = true                 # email must be verified before it becomes a permanent login
+
+[realtime]
+enabled = true
+
+[functions.submit-move]
+verify_jwt = true
+[functions.delete-account]
+verify_jwt = true

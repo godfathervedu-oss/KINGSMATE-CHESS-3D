@@ -1,0 +1,98 @@
+[
+ {
+  "path": "css/main.css",
+  "kind": "style",
+  "attrs": "",
+  "len": 26707
+ },
+ {
+  "path": "js/core/rc-compat.js",
+  "kind": "script",
+  "attrs": " id=\"rc-compat\"",
+  "len": 1064
+ },
+ {
+  "path": "css/rc-style.css",
+  "kind": "style",
+  "attrs": " id=\"rc-style\"",
+  "len": 2133
+ },
+ {
+  "path": "voices.js",
+  "kind": "script",
+  "attrs": " id=\"voicepack\"",
+  "len": 3104814
+ },
+ {
+  "path": "stockfish.js",
+  "kind": "script",
+  "attrs": "",
+  "len": 12183396
+ },
+ {
+  "path": "pieces.js",
+  "kind": "script",
+  "attrs": " id=\"piecepack\"",
+  "len": 9870495
+ },
+ {
+  "path": "room1.js",
+  "kind": "script",
+  "attrs": " id=\"roompack\"",
+  "len": 6198604
+ },
+ {
+  "path": "room2.js",
+  "kind": "script",
+  "attrs": " id=\"roompack2\"",
+  "len": 4010088
+ },
+ {
+  "path": "js/core/km-engine.js",
+  "kind": "script",
+  "attrs": " id=\"km-engine\"",
+  "len": 9220
+ },
+ {
+  "path": "js/core/km-perf.js",
+  "kind": "script",
+  "attrs": " id=\"km-perf\"",
+  "len": 10814
+ },
+ {
+  "path": "game.js",
+  "kind": "script",
+  "attrs": "",
+  "len": 862595
+ },
+ {
+  "path": "js/core/ui-skin.js",
+  "kind": "script",
+  "attrs": " id=\"ui-skin-v16\"",
+  "len": 29147
+ },
+ {
+  "path": "js/core/ks-v20.js",
+  "kind": "script",
+  "attrs": " id=\"ks-v20\"",
+  "len": 20857
+ },
+ {
+  "path": "css/kdd.css",
+  "kind": "style",
+  "attrs": " id=\"kdd-css\"",
+  "len": 1892
+ },
+ {
+  "path": "js/core/kdd.js",
+  "kind": "script",
+  "attrs": " id=\"kdd-js\"",
+  "len": 2634
+ },
+ {
+  "path": "js/lan/km-multiplayer.js",
+  "kind": "script",
+  "attrs": " id=\"km-multiplayer\"",
+  "len": 47225
+ }
+]

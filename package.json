@@ -1,0 +1,20 @@
+{
+  "name": "kings-mate-online",
+  "version": "20.0.0",
+  "private": true,
+  "type": "module",
+  "description": "King's Mate v20 Online \u2014 static front-end + Supabase backend",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:single": "node tools/build.mjs --single",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:sql": "./tests/run-sql.sh && node --test --test-concurrency=1 tests/*.test.mjs",
+    "check:edge": "cd supabase/functions/submit-move && deno check --config deno.json index.ts handler.ts"
+  },
+  "devDependencies": {
+    "chess.js": "1.4.0",
+    "jsdom": "^26.0.0",
+    "pg": "^8.13.0"
+  }
+}

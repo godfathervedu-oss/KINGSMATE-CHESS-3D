@@ -1,0 +1,46 @@
+/* Online hub additions. Scoped to #km / #kmt so the 3D game UI is untouched. */
+#km .ktb.kon{background:linear-gradient(90deg,#d9b04e,#8f6a1e);color:#1b1206}
+#km .kbt.kpri{background:linear-gradient(90deg,#f0cf74,#b8892a);color:#1b1206}
+#km .kbt.kon{background:#f3d98a;color:#1b1206}
+#km .kbt.dng{background:#3a1512;color:#ff9b8f}
+#km .rail{overflow:auto}
+@media(max-width:700px),(orientation:portrait){#km .rail{overflow-x:auto;justify-content:flex-start}#km .ktb{flex:0 0 auto;min-width:72px;padding:0 8px}}
+#km .kcard{display:flex;flex-direction:column;gap:8px;padding:14px;margin:8px auto;background:linear-gradient(135deg,#21180b,#120d07);border:1px solid #4a3a16;border-left:3px solid #c9a24a}
+#km .kcard h4{margin:0;font:800 15px system-ui;letter-spacing:.12em;color:#f3d98a;display:flex;align-items:center;gap:8px}
+#km .kcard p{margin:0;color:#a8987a;font-size:13px}
+#km .kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;max-width:760px;margin:8px auto}
+#km .kgrid .kcard{margin:0}
+#km .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px auto}
+#km .chips .kbt{min-width:0;padding:0 14px;min-height:38px}
+#km .kav{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center;font-size:22px;color:#fff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:hsl(var(--h,40),42%,34%)}
+#km .kav.fr{box-shadow:inset 0 0 0 3px var(--fr,#b0793a)}
+#km .kav.glow{filter:drop-shadow(0 0 6px var(--fr))}
+#km .kav.lg{width:78px;height:78px;font-size:38px}
+#km .kr-badge,.kr-badge{display:inline-grid;place-items:center;border-radius:30% 30% 50% 50%/20% 20% 60% 60%;background:linear-gradient(#2a1f0e,#120d07);border:2px solid var(--c);color:var(--c);flex:none;text-shadow:0 0 6px var(--c)}
+#km .bar{height:10px;background:#0d0905;border:1px solid #4a3a16;overflow:hidden}#km .bar>i{display:block;height:100%;background:linear-gradient(90deg,#8f6a1e,#f3d98a)}
+#km .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+#km .stat div{background:#150f08;border:1px solid #3a2d12;padding:8px 10px}#km .stat b{display:block;font:800 20px system-ui;color:#f3d98a}#km .stat small{color:#9d8a5c;font:700 10px system-ui;letter-spacing:.12em;text-transform:uppercase}
+#km .lbpos{width:34px;text-align:center;font:800 15px system-ui;color:#d3b05a;flex:none}#km .lbval{font:800 17px system-ui;color:#f3d98a;flex:none}
+#km .rw.me{border-left-color:#4ade80}
+#km .tok{display:inline-flex;align-items:center;gap:6px;font:800 15px system-ui;color:#f3d98a}#km .tok:before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#c9a24a 60%,#7a5a14)}
+#km .note{font-size:12px;color:#9d8a5c}
+#km .err{color:#ff9b8f;font-size:13px;min-height:18px}
+#km .cos{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:5px 0;background:#150f08;border:1px solid #3a2d12}
+#km .cos .sw{width:30px;height:30px;border-radius:50%;border:3px solid var(--c,#999);background:#0d0905;flex:none}
+#km .cos.eq{border-color:#4ade80}
+#km .tabs2{display:flex;gap:6px;margin:6px auto}
+#km .bx.wide{width:min(520px,100%);max-height:92vh;overflow:auto}
+#km textarea{min-height:64px;padding:8px 12px;border:1px solid #5b4a22;background:#0d0905;resize:vertical;width:100%}
+#km select{min-height:44px;padding:0 10px;border:1px solid #5b4a22;background:#0d0905;color:inherit}
+#km .code{font:800 26px ui-monospace,monospace;letter-spacing:.3em;text-align:center;color:#f3d98a;padding:8px;background:#0d0905;border:1px dashed #6b5420;user-select:all}
+.kres{background:linear-gradient(#1d150a,#100b06);border:2px solid #c9a24a;padding:26px 30px;min-width:min(340px,90vw);text-align:center;color:#e8dcc0;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 60px #000c}
+.kres-t{font:900 34px system-ui;letter-spacing:.2em}.kres-t.w{color:#7ee787}.kres-t.l{color:#ff8a80}.kres-t.d{color:#f3d98a}
+.kres-s{color:#a8987a;font-size:14px}.kres-r{font-size:18px}.kres-r b{font-size:26px;color:#f3d98a}.kres-x{font:800 16px system-ui;color:#9bd1ff}.kres-n{font-size:12px;color:#9d8a5c}
+.kres-b{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.kres .kbt{min-height:44px;padding:0 20px;border:0;background:#2a1e0d;color:#f3d98a;font:800 12px system-ui;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.kres .kbt.kpri{background:linear-gradient(90deg,#f0cf74,#b8892a);color:#1b1206}.kres .kbt:disabled{opacity:.5}
+.kspec{position:fixed;inset:0;z-index:100004;background:#0b0804;color:#e8dcc0;font:15px system-ui;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 12px;overflow:auto}
+.kspec .bd{display:grid;grid-template-columns:repeat(8,1fr);width:min(92vw,62vh,520px);aspect-ratio:1;border:3px solid #6b5420}
+.kspec .bd div{display:grid;place-items:center;font-size:min(8vw,6vh,44px);line-height:1}.kspec .bd .l{background:#e9d8b0;color:#1a1208}.kspec .bd .d{background:#a47a3a;color:#1a1208}.kspec .bd .wp{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}.kspec .bd .bp{color:#111}
+.kspec .clk{display:flex;gap:10px;width:min(92vw,520px);justify-content:space-between;font:800 22px ui-monospace,monospace}
+.kspec button{min-height:44px;padding:0 20px;border:0;background:#2a1e0d;color:#f3d98a;font:800 12px system-ui;letter-spacing:.1em;cursor:pointer}
