@@ -25,9 +25,10 @@ jobs:
           supabase db push --linked --yes 2>&1 | tee step.log || { echo "::error::$(grep -v "^\s*$" step.log | tail -n 14 | sed "s/%/%25/g" | awk '{printf "%s%%0A",$0}')"; exit 1; }
       - name: Edge Functions
         run: |
-          supabase functions deploy submit-move --project-ref "$SUPABASE_PROJECT_ID"
-          supabase functions deploy delete-account --project-ref "$SUPABASE_PROJECT_ID"
-          supabase secrets set --project-ref "$SUPABASE_PROJECT_ID" ALLOWED_ORIGINS="https://${{ github.repository_owner }}.github.io,http://localhost:8080"
+          set -o pipefail
+          { for f in submit-move delete-account; do supabase functions deploy "$f" --use-api --project-ref "$SUPABASE_PROJECT_ID" || exit 1; done
+            supabase secrets set --project-ref "$SUPABASE_PROJECT_ID" ALLOWED_ORIGINS="https://${{ github.repository_owner }}.github.io,http://localhost:8080"
+          } 2>&1 | tee step.log || { echo "::error::$(tail -n 8 step.log | tr '\n' ' ')"; exit 1; }
       - name: Project settings (auth redirect URLs, private Realtime, pg_cron job) + database verification
         run: |
           set -o pipefail
