@@ -12,6 +12,7 @@ self.addEventListener("install", (e) => { e.waitUntil((async () => {
   const c = await caches.open(CORE); await c.put("index.html", page.clone()); await c.put("./", page);
   await c.addAll(PRECACHE.filter((u) => u !== "./" && u !== "index.html"));
   const a = await caches.open(ASSETS); for (const u of __ASSETS__) if (!(await a.match(u))) await a.add(u);   // big packs, one by one, so a retry resumes
+  await self.skipWaiting();   // a broken saved build must be replaceable without any tap; open pages are not reloaded
 })()); });
 self.addEventListener("message", (e) => { if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil((async () => {
