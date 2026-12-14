@@ -44,3 +44,4 @@ if (single) {
   for (const r of refs) one = one.replace(r.tag, r.tag.startsWith("<script") ? () => "<script>" + fs.readFileSync(path.join(src, r.url), "utf8").replaceAll("</script", "<\\/script") + "</script>" : () => "<style>" + fs.readFileSync(path.join(src, r.url), "utf8") + "</style>");
   const d = path.join(root, "dist-single"); rm(d); fs.mkdirSync(d); const out = path.join(d, `kings-mate_v${VERSION}_online_single.html`); fs.writeFileSync(out, one); console.log("single file:", out, (one.length / 1048576).toFixed(1) + " MB");
 }
+fs.copyFileSync(path.join(src, "check.html"), path.join(dist, "check.html"));
