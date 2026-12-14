@@ -45,3 +45,11 @@ if (single) {
   const d = path.join(root, "dist-single"); rm(d); fs.mkdirSync(d); const out = path.join(d, `kings-mate_v${VERSION}_online_single.html`); fs.writeFileSync(out, one); console.log("single file:", out, (one.length / 1048576).toFixed(1) + " MB");
 }
 fs.copyFileSync(path.join(src, "check.html"), path.join(dist, "check.html"));
+fs.copyFileSync(path.join(src, "classic.html"), path.join(dist, "classic.html"));
+// one.html: the current game as ONE file (no separate .js/.css, no service worker)
+{ const rd = (u) => fs.readFileSync(path.join(dist, u.split("?")[0]), "utf8");
+  let one = fs.readFileSync(path.join(dist, "index.html"), "utf8")
+    .replace(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/g, (m, u) => "<style>" + rd(u).replace(/url\((["']?)\.\.\//g, "url($1") + "</style>")
+    .replace(/<script([^>]*?)\ssrc="([^"]+)"([^>]*)><\/script>/g, (m, a, u, b) => "<script" + a + b + ">" + rd(u).replace(/<\/script/gi, "<\\/script") + "</script>")
+    .replace("<head>", () => '<head><script>if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(new Error("off"))</script>');
+  fs.writeFileSync(path.join(dist, "one.html"), one); }
