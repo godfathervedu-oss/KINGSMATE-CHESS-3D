@@ -4,6 +4,11 @@
 <link rel="stylesheet" href="css/main.css"><script src="js/core/rc-compat.js"></script>
 <link rel="stylesheet" href="css/rc-style.css">
 </head><body>
+<div id="kmload" style="position:fixed;inset:0;z-index:2147483646;background:#0b0804;color:#f3d98a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 15px system-ui;text-align:center;padding:24px"><div style="font-size:26px">KING’S MATE</div><div id="kmmsg">Loading… the first visit downloads about 36 MB</div><button id="kmretry" hidden onclick="location.reload()" style="min-height:44px;padding:0 28px">Retry</button></div>
+<script>(function(){var n=0,bad=0,$=function(i){return document.getElementById(i)};
+document.addEventListener("load",function(e){if(e.target.tagName==="SCRIPT"&&!bad&&$("kmmsg"))$("kmmsg").textContent="Loading… part "+(++n)+" ready (first visit is about 36 MB)"},true);
+document.addEventListener("error",function(e){if(e.target.tagName==="SCRIPT"&&$("kmmsg")){bad=1;$("kmmsg").textContent="Part of the game did not download. Check your connection and tap Retry.";$("kmretry").hidden=false}},true);
+addEventListener("load",function(){if(!bad&&$("kmload"))$("kmload").remove()})})();</script>
 <div id="app">
 <div class="bar" id="tbar"><b id="tn"></b><span class="cap" id="tcap"></span><i class="clk" id="tc"></i></div>
 <div id="cv"><div id="mvp" class="hid"></div></div>

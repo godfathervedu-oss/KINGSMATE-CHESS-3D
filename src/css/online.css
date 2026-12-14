@@ -44,3 +44,5 @@
 .kspec .bd div{display:grid;place-items:center;font-size:min(8vw,6vh,44px);line-height:1}.kspec .bd .l{background:#e9d8b0;color:#1a1208}.kspec .bd .d{background:#a47a3a;color:#1a1208}.kspec .bd .wp{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}.kspec .bd .bp{color:#111}
 .kspec .clk{display:flex;gap:10px;width:min(92vw,520px);justify-content:space-between;font:800 22px ui-monospace,monospace}
 .kspec button{min-height:44px;padding:0 20px;border:0;background:#2a1e0d;color:#f3d98a;font:800 12px system-ui;letter-spacing:.1em;cursor:pointer}
+
+@media(max-height:760px),(max-width:420px){#km .bx.wide{max-height:96vh;max-height:96dvh;padding:10px}#km .kbt{min-height:40px}.kres{padding:16px 18px;gap:6px}.kres-t{font-size:28px}}

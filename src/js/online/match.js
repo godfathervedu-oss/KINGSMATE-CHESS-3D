@@ -112,9 +112,9 @@
   M.onEnded = async () => { const c = M.cur; if (!c || c.over) return; try { const st = await O.rpc("get_match", { p_match: c.id }); M.finish(st); } catch (e) { setTimeout(() => M.onEnded(), 1500); } };
 
   M.finish = (st) => {
-    const c = M.cur; if (!c || c.over) return; c.over = true; c.state = st; clearInterval(c.hb); banner(null);
+    const c = M.cur; if (!c || c.over) return; c.over = true; c.overAt = Date.now(); c.state = st; clearInterval(c.hb); banner(null);
     const br = B(); const snap = br && br.snap ? br.snap() : null;
-    if (br && snap && snap.inGame && !snap.over && c.attached) {                          // force the engine to show the authoritative result
+    const force = () => { const now = br && br.snap ? br.snap() : null; if (M.cur !== c || !now || !now.inGame || now.over || !c.attached) return;                          // force the engine to show the authoritative result
       const w = T.winnerOf(st.result), me = c.you, nm = (x) => (x === "w" ? "White" : "Black");
       if (st.status === "aborted") br.end("Game aborted", null, "draw");
       else if (st.termination === "timeout") br.end(nm(w) + " wins on time", w, "draw");
@@ -123,6 +123,8 @@
       else if (st.termination === "abandon") br.end(nm(w) + " wins — opponent disconnected", w, "res");
       else if (w) br.end(nm(w) + " wins", w, "res"); else br.end("Draw", null, "draw");
     }
+    // mate/stalemate: let the board play the last move and its scene first; force it only if that never happens
+    if (st.termination === "checkmate" || st.termination === "stalemate") setTimeout(force, 6000); else force();
     O.emit("match:end", st);
     setTimeout(() => M.showResult(st), 900);
     O.accounts.reload().catch(() => {});
@@ -175,7 +177,14 @@
 
   /* ------------------------------------------------------------------ result card (rating, XP, rematch) */
   M.showResult = (st) => {
-    const c = M.cur; if (!c || !st) return; const me = c.you, won = T.winnerOf(st.result) === me, draw = st.result === "1/2-1/2", aborted = st.status === "aborted";
+    const c = M.cur; if (!c || !st) return;
+    if (!c.sceneDone) {                                                     // never cover the checkmate cutscene
+      const br = B(), now = br && br.snap ? br.snap() : null, waited = Date.now() - (c.overAt || 0);
+      if ((now && now.inGame && !now.over && c.attached && waited < 8000) || (window.__kmCine && waited < 60000)) {
+        clearTimeout(c.resT); c.resT = setTimeout(() => { if (M.cur === c) M.showResult(c.state); }, 250); return; }
+      c.sceneDone = true;
+    }
+    const me = c.you, won = T.winnerOf(st.result) === me, draw = st.result === "1/2-1/2", aborted = st.status === "aborted";
     const title = aborted ? "MATCH ABORTED" : draw ? "DRAW" : won ? "VICTORY" : "DEFEAT";
     const why = { checkmate: "Checkmate", resign: "Resignation", timeout: "On time", stalemate: "Stalemate", insufficient: "Insufficient material", repetition: "Threefold repetition", fifty: "Fifty-move rule", agreement: "Draw agreed", abandon: "Opponent disconnected", aborted: "No result recorded" }[st.termination] || "";
     const delta = me === "w" ? st.w_delta : st.b_delta, xp = me === "w" ? st.w_xp : st.b_xp, newR = me === "w" ? st.w_rating : st.b_rating;

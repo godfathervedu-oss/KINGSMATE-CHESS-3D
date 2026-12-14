@@ -30,6 +30,7 @@
     if (inMatch()) { note("The update will be applied after your match"); U.pending = true; return false; }
     const w = U.waiting || (U.reg && U.reg.waiting);
     if (w) { navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true }); w.postMessage({ type: "SKIP_WAITING" }); setTimeout(() => location.reload(), 4000); }
+    else if (U.reg && navigator.serviceWorker.controller) { note("Downloading the update. Tap Update again in a minute."); U.reg.update().catch(() => {}); return false; }
     else location.reload();
     return true;
   };
@@ -39,7 +40,7 @@
   U.register = async () => {
     if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol) || U.current === "dev") return;
     try {
-      U.reg = await navigator.serviceWorker.register("sw.js?b=" + encodeURIComponent(U.current), { scope: "./" });
+      U.reg = await navigator.serviceWorker.register("sw.js", { scope: "./" }); U.reg.update().catch(() => {});
       const track = (w) => { if (!w) return; w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) { U.waiting = w; U.available = U.available || { version: "new" }; U.announce(); } }); };
       if (U.reg.waiting && navigator.serviceWorker.controller) { U.waiting = U.reg.waiting; U.available = U.available || { version: "new" }; U.announce(); }
       U.reg.addEventListener("updatefound", () => track(U.reg.installing));
