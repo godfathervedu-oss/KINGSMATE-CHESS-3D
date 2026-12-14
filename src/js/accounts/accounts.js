@@ -25,7 +25,8 @@
         if (ev === "SIGNED_OUT") { A.me = null; O.emit("me", null); }
         if (ev === "USER_UPDATED" || ev === "SIGNED_IN") setTimeout(() => A.syncKind().catch(() => {}), 0);   // never await inside the callback
       });
-      let { data } = await sb.auth.getSession();
+      let { data, error: lost } = await sb.auth.getSession();
+      if (!data.session && lost) throw lost;   // weak network: keep the saved login, try again later
       if (!data.session) { const r = await sb.auth.signInAnonymously(); if (r.error) throw r.error; data = r.data; }
       A.user = data.session ? data.session.user : (data.user || null);
       await A.refresh();
